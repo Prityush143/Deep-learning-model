@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesture Lab</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage">
+  <video id="v" playsinline muted></video>
+  <div id="start"><h1>Gesture Lab</h1><div class="sub">Camera + hand tracking + 3D worlds in one window</div>
+    <div id="msg" class="sub">Press Start and allow camera access. Video never leaves your device.</div><button id="go">Start camera</button></div>
+  <nav id="modes"></nav>
+  <button id="toggle" class="alt">Panel</button>
+  <aside>
+    <div class="box"><div class="sub">Detected gesture</div><div id="gest">–</div>
+      <div class="row"><span>Stability</span><b id="conf">0%</b></div><div class="bar"><i id="confb"></i></div>
+      <div class="row"><span>Hands · detections/sec</span><b id="stat">0 · 0</b></div>
+      <div class="row"><span>Thumb–index gap</span><b id="pinch">–</b></div>
+      <canvas id="spark" width="320" height="56"></canvas></div>
+    <div class="box"><div class="sub" style="margin-bottom:6px">Fingers</div><div id="fingers"></div></div>
+    <div class="box"><div class="sub" style="margin-bottom:8px">Train your own gestures (KNN)</div>
+      <div class="row2"><select id="mode"><option value="rules">Rule-based classifier</option><option value="knn">Trained KNN classifier</option></select></div>
+      <div class="row2"><input id="label" placeholder="Gesture name"><button id="rec">Record 80</button></div>
+      <div class="row2"><button id="clr" class="alt">Clear</button><button id="exp" class="alt">Export JSON</button></div>
+      <div class="sub" id="train">No samples yet.</div></div>
+    <div class="box"><div class="sub" style="margin-bottom:6px">Gestures · times detected</div><div id="legend"></div></div>
+    <div class="box"><div class="sub" style="margin-bottom:4px">Event log</div><div id="log"></div></div>
+  </aside>
+  <div id="hud">Peace sign = next world · Open palm blooms · Fist collapses · Pinch resizes · Point draws · Two hands stretch · Thumbs up pulses · Rock = rainbow</div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
